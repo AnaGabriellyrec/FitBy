@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6d28d9">
+  <title>FitBy</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="fitby.css">
+</head>
+<body>
+
+  <!-- Cabeçalho fixo: marca + menu de navegação -->
+  <header class="topo">
+    <div class="marca">
+      <svg class="marca__icone" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>
+      </svg>
+      <span class="marca__nome">FitBy</span>
+    </div>
+
+    <nav class="menu" aria-label="Navegação principal">
+      <button class="menu__item" data-tela="dashboard" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="menu__item" data-tela="exercicios" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+        <span>Exercícios</span>
+      </button>
+      <button class="menu__item" data-tela="calendario" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"/></svg>
+        <span>Semana</span>
+      </button>
+      <button class="menu__item" data-tela="historico" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 8v4l3 2"/></svg>
+        <span>Histórico</span>
+      </button>
+    </nav>
+
+    <button class="tema" id="btn-tema" type="button" aria-label="Alternar tema" title="Alternar tema claro ou escuro">
+      <span id="tema-icone" aria-hidden="true">☾</span>
+    </button>
+  </header>
+
+  <!-- Conteúdo: uma tela por vez -->
+  <main class="conteudo">
+
+    <section class="tela" id="tela-dashboard" hidden>
+      <h1>Início</h1>
+      <p class="dash__data" id="dash-data"></p>
+      <div id="dash-conteudo"></div>
+    </section>
+
+    <section class="tela" id="tela-treino" hidden>
+      <h1>Treino</h1>
+      <div id="treino-conteudo"></div>
+    </section>
+
+    <section class="tela" id="tela-exercicios" hidden>
+      <h1>Exercícios</h1>
+
+      <form class="card form" id="form-exercicio" novalidate>
+        <h2 id="titulo-form">Novo exercício</h2>
+
+        <label class="campo">
+          <span>Nome</span>
+          <input type="text" id="campo-nome" maxlength="60" placeholder="Ex.: Supino reto" autocomplete="off">
+        </label>
+
+        <label class="campo">
+          <span>Categoria (grupo muscular)</span>
+          <select id="campo-grupo">
+            <option value="">Escolha uma categoria</option>
+            <option>Peito</option>
+            <option>Costas</option>
+            <option>Ombros</option>
+            <option>Bíceps</option>
+            <option>Tríceps</option>
+            <option>Antebraços</option>
+            <option>Glúteos</option>
+            <option>Quadríceps</option>
+            <option>Abdômen</option>
+            <option>Cardio</option>
+            <option>Outro</option>
+          </select>
+        </label>
+
+        <label class="campo">
+          <span>Tipo do exercício</span>
+          <select id="campo-tipo">
+            <option value="composto" selected>Composto (vários músculos)</option>
+            <option value="isolado">Isolado (um músculo)</option>
+          </select>
+        </label>
+
+        <div class="campo-linha">
+          <label class="campo">
+            <span>Séries</span>
+            <input type="number" id="campo-series" min="1" max="20" value="3" inputmode="numeric">
+          </label>
+
+          <label class="campo">
+            <span>Descanso</span>
+            <select id="campo-descanso">
+              <option value="30">30 s</option>
+              <option value="45">45 s</option>
+              <option value="60" selected>1 min</option>
+              <option value="90">1 min 30 s</option>
+              <option value="120">2 min</option>
+              <option value="180">3 min</option>
+              <option value="300">5 min</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="campo-dias">
+          <legend>Dias da semana</legend>
+          <div class="dias">
+            <label class="dia"><input type="checkbox" name="dia" value="1"><span>Seg</span></label>
+            <label class="dia"><input type="checkbox" name="dia" value="2"><span>Ter</span></label>
+            <label class="dia"><input type="checkbox" name="dia" value="3"><span>Qua</span></label>
+            <label class="dia"><input type="checkbox" name="dia" value="4"><span>Qui</span></label>
+            <label class="dia"><input type="checkbox" name="dia" value="5"><span>Sex</span></label>
+            <label class="dia"><input type="checkbox" name="dia" value="6"><span>Sáb</span></label>
+            <label class="dia"><input type="checkbox" name="dia" value="0"><span>Dom</span></label>
+          </div>
+        </fieldset>
+
+        <p class="erro" id="msg-erro" hidden></p>
+        <button class="botao" type="submit" id="btn-salvar">Adicionar exercício</button>
+        <button class="botao botao--secundario" type="button" id="btn-cancelar" hidden>Cancelar edição</button>
+      </form>
+
+      <h2 class="subtitulo">Meus exercícios</h2>
+      <div id="lista-exercicios"></div>
+    </section>
+
+    <section class="tela" id="tela-calendario" hidden>
+      <h1>Semana</h1>
+      <div class="cal__semana" id="cal-semana"></div>
+      <div id="cal-dia"></div>
+    </section>
+
+    <section class="tela" id="tela-historico" hidden>
+      <h1>Histórico</h1>
+      <div id="lista-historico"></div>
+      <button class="botao botao--secundario historico__limpar" type="button" id="btn-limpar-historico" hidden>Limpar histórico</button>
+    </section>
+
+  </main>
+
+  <!-- Temporizador de descanso (aparece ao marcar uma série) -->
+  <div class="timer" id="timer" hidden>
+    <div class="timer__linha">
+      <div class="timer__info">
+        <div class="timer__rotulo" id="timer-rotulo" aria-live="polite">Descanso</div>
+        <div class="timer__tempo" id="timer-tempo">00:00</div>
+      </div>
+      <div class="timer__acoes">
+        <button class="botao-pequeno" type="button" id="timer-mais">+15 s</button>
+        <button class="botao-pequeno" type="button" id="timer-pular">Pular</button>
+      </div>
+    </div>
+    <div class="timer__trilho"><div class="timer__progresso" id="timer-progresso"></div></div>
+  </div>
+
+  <script src="fitby.js"></script>
+</body>
+</html>
